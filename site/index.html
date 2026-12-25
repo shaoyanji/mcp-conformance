@@ -31,7 +31,6 @@ footer { max-width:980px; margin:auto; padding:1.2rem; color:var(--dim); border-
 </head>
 <body>
 <header>
-<img src="assets/banner.png" alt="banner" style="width:100%;border-radius:10px;margin-bottom:1rem">
 <h1>mcp-conformance</h1>
 <p class="tag">Prove every fleet MCP endpoint speaks the same protocol.</p>
 <p>MCP endpoint conformance suite (auth, JSON-RPC 2.0, tools, healthz, Bagua tags)</p>
@@ -42,10 +41,11 @@ footer { max-width:980px; margin:auto; padding:1.2rem; color:var(--dim); border-
 <p><span class="badge">☰ synthesize</span><span class="badge">☱ validate</span><span class="badge">☲ ground</span><span class="badge">☳ act</span><span class="badge">☴ tension</span><span class="badge">☵ uncertainty</span><span class="badge">☶ halt</span><span class="badge">☷ eof</span></p>
 </header>
 <main>
-<h2>Run</h2><pre>mcp-conformance check --url https://mcp-kiro.bountystash.com --token-env KIRO_MCP_TOKEN</pre>
+<h2>Run</h2><pre>mcp-conformance check --url https://mcp-kiro.bountystash.com --token-env KIRO_MCP_TOKEN --profile kiro</pre>
+<p class="tag">Sample output (illustrative, not a live run):</p>
 <div id="demo"></div>
 <script>
-const rows=[["auth/anon-401","pass","401"],["auth/bearer","pass","200"],["auth/x-token","pass","200"],["auth/query-token","pass","200"],["rpc/initialize","pass","protocol ok"],["rpc/tools-list","pass","6 tools"],["bagua","ground","[bagua:li:101:5:evidenced-policy:ground]"]];
+const rows=[["anonymous-401","pass","GET /healthz -> 401"],["health-json","pass","200 JSON with status"],["token-bearer","pass","accepted -> 200"],["token-x-kiro-token","pass","accepted -> 200"],["token-query","pass","accepted -> 200"],["wrong-token-401","pass","wrong token -> 401"],["initialize","pass","result with server/protocol info"],["tools-list","pass","N tools, all with name, description, object inputSchema"],["unknown-method","pass","error -32601"],["malformed-json","pass","HTTP 400"],["bagua","ground","[bagua:li:101:5:evidenced-policy:ground]"]];
 document.getElementById('demo').innerHTML='<table>'+rows.map(r=>`<tr><td>${r[0]}</td><td class="${r[1]}">${r[1]}</td><td><code>${r[2]}</code></td></tr>`).join('')+'</table>';
 </script>
 <h2>Bagua tags are greppable</h2>

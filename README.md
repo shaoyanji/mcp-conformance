@@ -14,8 +14,22 @@ MCP endpoint conformance suite (auth, JSON-RPC 2.0, tools, healthz, Bagua tags)
 ## Quick start
 
 ```bash
+go build -o mcp-conformance .
+export MCP_TOKEN=...            # never pass secrets on shared shells if avoidable
+./mcp-conformance check --url https://HOST/ --token-env MCP_TOKEN --profile kiro
+./mcp-conformance check --url https://HOST/ --token-env MCP_TOKEN --json --html report.html
+./mcp-conformance endpoints     # known fleet endpoints, no network
 go test ./...
 ```
+
+Flags: `--url`, `--token`, `--token-env`, `--header 'Name: value'` (repeatable),
+`--profile generic|fleet|kiro`, `--timeout`, `--tool NAME` (optional read-only
+`tools/call`), `--json`, `--bagua` (print the canonical object in text mode),
+`--html PATH`. Exit codes: `0` all checks passed or skipped, `1` a check
+failed, `2` usage or transport error. The report is tagged `li` when every
+check passes, `kan` when a check could not run (for example, no token was
+given), and `xun` when any check fails. See
+[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 See [`docs/`](docs/) for endpoints and architecture, [`SPEC.md`](SPEC.md) for the
 reviewed build spec, and the [live demo](https://shaoyanji.github.io/mcp-conformance/).

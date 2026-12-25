@@ -9,4 +9,4 @@
 
 All speak stateless Streamable HTTP JSON-RPC 2.0 at `POST /`
 (`initialize`, `ping`, `tools/list`, `tools/call`, notifications -> 202).
-This suite never mutates state: it uses only read-only calls.
+This suite uses only read-only calls (see ARCHITECTURE.md).
