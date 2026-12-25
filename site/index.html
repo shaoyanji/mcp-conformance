@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mcp-conformance — Prove every fleet MCP endpoint speaks the same protocol.</title>
+<style>
+:root { color-scheme: dark; --bg:#0d1117; --fg:#e6edf3; --dim:#8b949e; --card:#161b22; --line:#30363d; --ok:#3fb950; --bad:#f85149; --warn:#d29922; --accent:#58a6ff; }
+* { box-sizing: border-box; }
+body { margin:0; font: 15px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; background:var(--bg); color:var(--fg); }
+header { padding: 2.2rem 1.2rem 1.4rem; border-bottom:1px solid var(--line); max-width: 980px; margin:auto; }
+h1 { margin:.2rem 0 .4rem; font-size: 1.8rem; }
+h2 { margin: 1.4rem 0 .5rem; font-size: 1.1rem; color:var(--accent); }
+main { max-width: 980px; margin: auto; padding: 1.2rem; }
+p.tag { color: var(--dim); margin:.2rem 0 1rem; }
+pre { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:1rem; overflow:auto; }
+code { color:#79c0ff; }
+table { border-collapse: collapse; width:100%; margin:.6rem 0; }
+th,td { border:1px solid var(--line); padding:.45rem .6rem; text-align:left; }
+th { background:var(--card); }
+.pass { color: var(--ok); } .fail { color: var(--bad); }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:.8rem; margin:.8rem 0; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:.9rem; }
+.card b { font-size:1.3rem; display:block; }
+.badge { display:inline-block; border:1px solid var(--line); border-radius:999px; padding:.1rem .6rem; margin:.1rem; background:var(--card); }
+textarea,input { width:100%; background:var(--card); color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:.6rem; font:inherit; }
+button { margin:.5rem 0; background:var(--accent); color:#0d1117; border:0; border-radius:6px; padding:.45rem .9rem; font:inherit; font-weight:600; cursor:pointer; }
+a { color: var(--accent); }
+footer { max-width:980px; margin:auto; padding:1.2rem; color:var(--dim); border-top:1px solid var(--line); }
+</style>
+</head>
+<body>
+<header>
+<img src="assets/banner.png" alt="banner" style="width:100%;border-radius:10px;margin-bottom:1rem">
+<h1>mcp-conformance</h1>
+<p class="tag">Prove every fleet MCP endpoint speaks the same protocol.</p>
+<p>MCP endpoint conformance suite (auth, JSON-RPC 2.0, tools, healthz, Bagua tags)</p>
+<p><a href="https://github.com/shaoyanji/mcp-conformance">GitHub</a> ·
+<a href="https://github.com/shaoyanji/mcp-conformance/blob/main/docs/">docs/</a> ·
+<a href="https://github.com/shaoyanji/mcp-conformance/blob/main/SPEC.md">SPEC.md</a> ·
+<a href="https://shaoyanji.github.io/mcp-conformance/">Pages</a></p>
+<p><span class="badge">☰ synthesize</span><span class="badge">☱ validate</span><span class="badge">☲ ground</span><span class="badge">☳ act</span><span class="badge">☴ tension</span><span class="badge">☵ uncertainty</span><span class="badge">☶ halt</span><span class="badge">☷ eof</span></p>
+</header>
+<main>
+<h2>Run</h2><pre>mcp-conformance check --url https://mcp-kiro.bountystash.com --token-env KIRO_MCP_TOKEN</pre>
+<div id="demo"></div>
+<script>
+const rows=[["auth/anon-401","pass","401"],["auth/bearer","pass","200"],["auth/x-token","pass","200"],["auth/query-token","pass","200"],["rpc/initialize","pass","protocol ok"],["rpc/tools-list","pass","6 tools"],["bagua","ground","[bagua:li:101:5:evidenced-policy:ground]"]];
+document.getElementById('demo').innerHTML='<table>'+rows.map(r=>`<tr><td>${r[0]}</td><td class="${r[1]}">${r[1]}</td><td><code>${r[2]}</code></td></tr>`).join('')+'</table>';
+</script>
+<h2>Bagua tags are greppable</h2>
+<pre>[bagua:li:101:5:evidenced-policy:ground]     # grounded: output, diff, sha or file:line
+[bagua:xun:011:3:typed-claim:tension]        # named blocker or conflict
+[bagua:kan:010:2:ontology-only:uncertainty]  # explicit gap; blocks act/synthesize
+[bagua:gen:001:1:epistemic-only:halt]        # stop; re-anchor to user intent</pre>
+</main>
+<footer>shaoyanji/mcp-conformance · MIT · built with Kiro on the fleet MCP gateway · 🛠</footer>
+</body>
+</html>
